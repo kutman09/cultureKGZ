@@ -1,0 +1,20 @@
+{% load core_extras %}
+{% if page_obj.has_other_pages %}
+<nav aria-label="Баракча" class="mt-4">
+  <ul class="pagination justify-content-center flex-wrap">
+    {% if page_obj.has_previous %}
+    <li class="page-item">
+      <a class="page-link rounded-pill me-1" href="?{% querystring page_obj.previous_page_number %}">← Мурунку</a>
+    </li>
+    {% endif %}
+    <li class="page-item active">
+      <span class="page-link border-0 bg-transparent text-dark fw-semibold">{{ page_obj.number }} / {{ page_obj.paginator.num_pages }}</span>
+    </li>
+    {% if page_obj.has_next %}
+    <li class="page-item">
+      <a class="page-link rounded-pill ms-1" href="?{% querystring page_obj.next_page_number %}">Кийинки →</a>
+    </li>
+    {% endif %}
+  </ul>
+</nav>
+{% endif %}

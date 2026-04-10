@@ -1,0 +1,43 @@
+{% load static %}
+<footer class="footer-ornament mt-5 pt-5 pb-4 bg-white border-top border-2" style="border-color: var(--border) !important;">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-4">
+        <div class="brand-logo text-primary fw-bold fs-4 mb-2">KGZ Madaniaty</div>
+        <p class="text-muted small mb-0">Кыргыз элинин маданий мурасы, адабияты жана салт-санаасы тууралуу ишенимдүү маалымат булагы.</p>
+      </div>
+      <div class="col-6 col-lg-2">
+        <h6 class="text-uppercase text-muted small fw-bold mb-3">Бөлүмдөр</h6>
+        <ul class="list-unstyled small">
+          <li><a href="{% url 'akyndar:list' %}" class="footer-link">Акындар</a></li>
+          <li><a href="{% url 'epostor:list' %}" class="footer-link">Эпостор</a></li>
+          <li><a href="{% url 'kitepter:list' %}" class="footer-link">Китептер</a></li>
+          <li><a href="{% url 'madaniyat:categories' %}" class="footer-link">Маданият</a></li>
+        </ul>
+      </div>
+      <div class="col-6 col-lg-2">
+        <h6 class="text-uppercase text-muted small fw-bold mb-3">Колдонуучу</h6>
+        <ul class="list-unstyled small">
+          <li><a href="{% url 'account_login' %}" class="footer-link">Кирүү</a></li>
+          <li><a href="{% url 'account_signup' %}" class="footer-link">Катталуу</a></li>
+          <li><a href="{% url 'core:search' %}" class="footer-link">Издөө</a></li>
+        </ul>
+      </div>
+      <div class="col-6 col-lg-2">
+        <h6 class="text-uppercase text-muted small fw-bold mb-3">Байланыш</h6>
+        <ul class="list-unstyled small text-muted">
+          <li><i class="bi bi-geo-alt text-primary me-1"></i> Бишкек, КР</li>
+          <li><i class="bi bi-envelope text-primary me-1"></i> info@kgz-madaniaty.kg</li>
+        </ul>
+      </div>
+      <div class="col-6 col-lg-2">
+        <h6 class="text-uppercase text-muted small fw-bold mb-3">Ээрчүү</h6>
+        <a href="#" class="text-primary me-2" aria-label="Facebook"><i class="bi bi-facebook fs-5"></i></a>
+        <a href="#" class="text-primary me-2" aria-label="Instagram"><i class="bi bi-instagram fs-5"></i></a>
+        <a href="#" class="text-primary" aria-label="YouTube"><i class="bi bi-youtube fs-5"></i></a>
+      </div>
+    </div>
+    <hr class="my-4 opacity-25">
+    <p class="text-center text-muted small mb-0">KGZ Madaniaty © 2026</p>
+  </div>
+</footer>

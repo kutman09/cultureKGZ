@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ object.name }} — KGZ Madaniaty{% endblock %}
+
+{% block meta_description %}
+<meta name="description" content="{{ object.short_bio|truncatechars:160 }}">
+<meta name="keywords" content="{{ object.name }}, кыргыз маданияты, KGZ Madaniaty">
+{% endblock %}
+
+{% block og_tags %}
+<meta property="og:title" content="{{ object.name }} — KGZ Madaniaty">
+<meta property="og:description" content="{{ object.short_bio|truncatechars:160 }}">
+<meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}{{ object.get_photo_url }}">
+<meta property="og:url" content="{{ request.build_absolute_uri }}">
+<link rel="canonical" href="{{ request.build_absolute_uri }}">
+{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  <div class="row g-5">
+    <div class="col-lg-4 text-center text-lg-start">
+      <img src="{{ object.get_photo_url }}" alt="{{ object.name }}" class="akyn-detail-img shadow-card">
+    </div>
+    <div class="col-lg-8">
+      <h1 class="font-display">{{ object.name }}</h1>
+      <p class="text-muted">{{ object.life_span }}</p>
+      <p class="lead">{{ object.short_bio }}</p>
+      <div class="ck-content">{{ object.full_bio|safe }}</div>
+      <a href="{% url 'akyndar:chygarma_list' object.slug %}" class="btn btn-primary mt-3">Чыгармалары</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% load crispy_forms_tags %}
+
+{% block title %}Акындар — KGZ Madaniaty{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  <h1 class="font-display h2 mb-4">Акындар</h1>
+  <form method="get" class="row g-3 align-items-end mb-4">
+    <div class="col-12">{{ filterset.form|crispy }}</div>
+    <div class="col-auto">
+      <button type="submit" class="btn btn-primary">Чыпкалоо</button>
+      <a href="{% url 'akyndar:list' %}" class="btn btn-outline-secondary">Тазалоо</a>
+    </div>
+  </form>
+  <div class="row g-4">
+    {% for akyn in akyndar %}
+    <div class="col-12 col-sm-6 col-lg-4 col-xl-3">
+      {% include 'components/card.html' with url=akyn.get_absolute_url image_url=akyn.get_photo_url title=akyn.name subtitle=akyn.short_bio|truncatewords:20 meta=akyn.life_span img_class='akyn-card-img' %}
+    </div>
+    {% empty %}
+    <p class="text-muted">Маалымат табылган жок.</p>
+    {% endfor %}
+  </div>
+  {% include 'components/pagination.html' %}
+</div>
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block title %}КРнын маданияты — KGZ Madaniaty{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  <h1 class="font-display h2 mb-4">КРнын маданияты</h1>
+  <p class="text-muted mb-4">Каада-салттар, кийим, оюндар жана башка мурастар боюнча бөлүмдөр.</p>
+  <div class="row g-4">
+    {% for cat in categories %}
+    <div class="col-12 col-md-6 col-lg-4">
+      <a href="{% url 'madaniyat:item_list' cat.slug %}" class="text-decoration-none text-dark d-block h-100">
+        <div class="card h-100 border-0 shadow-card card-hover rounded-4 overflow-hidden">
+          <img src="{{ cat.get_icon_url }}" class="madaniyat-card-img" alt="">
+          <div class="card-body">
+            <h2 class="h5 card-title font-display">{{ cat.name }}</h2>
+            <p class="card-text small text-muted">{{ cat.description|truncatewords:28 }}</p>
+          </div>
+        </div>
+      </a>
+    </div>
+    {% empty %}
+    <p class="text-muted">Категориялар жок.</p>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

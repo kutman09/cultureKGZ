@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% load crispy_forms_tags %}
+
+{% block title %}{{ akyn.name }} — чыгармалары — KGZ Madaniaty{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  <nav aria-label="breadcrumb" class="mb-3">
+    <ol class="breadcrumb">
+      <li class="breadcrumb-item"><a href="{% url 'akyndar:list' %}">Акындар</a></li>
+      <li class="breadcrumb-item"><a href="{{ akyn.get_absolute_url }}">{{ akyn.name }}</a></li>
+      <li class="breadcrumb-item active" aria-current="page">Чыгармалар</li>
+    </ol>
+  </nav>
+  <h1 class="font-display h2 mb-4">{{ akyn.name }} — чыгармалары</h1>
+  <form method="get" class="row g-3 align-items-end mb-4">
+    <div class="col-12">{{ filterset.form|crispy }}</div>
+    <div class="col-auto">
+      <button type="submit" class="btn btn-primary">Чыпкалоо</button>
+    </div>
+  </form>
+  <div class="list-group shadow-sm rounded-3 overflow-hidden">
+    {% for c in chygarmalar %}
+    <a class="list-group-item list-group-item-action" href="{{ c.get_absolute_url }}">
+      <div class="d-flex w-100 justify-content-between">
+        <h2 class="mb-1 h5">{{ c.title }}</h2>
+        <small class="text-muted">{{ c.year }}</small>
+      </div>
+      {% if c.genre %}<small class="text-primary">{{ c.genre }}</small>{% endif %}
+    </a>
+    {% empty %}
+    <div class="list-group-item text-muted">Чыгарма табылган жок.</div>
+    {% endfor %}
+  </div>
+  {% include 'components/pagination.html' %}
+</div>
+{% endblock %}

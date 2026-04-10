@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block title %}{{ object.title }} — KGZ Madaniaty{% endblock %}
+
+{% block meta_description %}
+<meta name="description" content="{{ object.short_description|truncatechars:160 }}">
+<meta name="keywords" content="{{ object.title }}, кыргыз китеби, KGZ Madaniaty">
+{% endblock %}
+
+{% block og_tags %}
+<meta property="og:title" content="{{ object.title }} — KGZ Madaniaty">
+<meta property="og:description" content="{{ object.short_description|truncatechars:160 }}">
+<meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}{{ object.get_cover_url }}">
+<meta property="og:url" content="{{ request.build_absolute_uri }}">
+<link rel="canonical" href="{{ request.build_absolute_uri }}">
+{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  <div class="row g-5">
+    <div class="col-lg-4">
+      <img src="{{ object.get_cover_url }}" alt="{{ object.title }}" class="kitep-card-img rounded-4 shadow-card w-100">
+    </div>
+    <div class="col-lg-8">
+      <h1 class="font-display">{{ object.title }}</h1>
+      <p class="text-muted">{{ object.display_author }} · {{ object.year }}{% if object.genre %} · {{ object.genre }}{% endif %}</p>
+      <p class="lead">{{ object.short_description }}</p>
+      <div class="ck-content">{{ object.full_description|safe }}</div>
+    </div>
+  </div>
+</div>
+{% endblock %}

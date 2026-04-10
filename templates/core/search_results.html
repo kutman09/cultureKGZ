@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Издөө: {{ query }} — KGZ Madaniaty{% endblock %}
+
+{% block meta_description %}
+<meta name="description" content="Издөө натыйжалары: {{ query|truncatechars:120 }}">
+{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  <h1 class="font-display h2 mb-4">Издөө натыйжалары</h1>
+  <p class="text-muted">Сурам: <strong>{{ query|default:"(бош)" }}</strong></p>
+  {% if not query %}
+  <p class="alert alert-info">Издөө үчүн жогорудагы талаага сөз жазыңыз.</p>
+  {% else %}
+  <div class="row g-4 mt-2">
+    <div class="col-lg-6">
+      <h2 class="h5 text-primary">Акындар</h2>
+      <ul class="list-group list-group-flush shadow-sm rounded-3 overflow-hidden">
+        {% for o in akyndar %}
+        <li class="list-group-item"><a href="{{ o.get_absolute_url }}">{{ o.name }}</a></li>
+        {% empty %}<li class="list-group-item text-muted">Табылган жок</li>{% endfor %}
+      </ul>
+    </div>
+    <div class="col-lg-6">
+      <h2 class="h5 text-primary">Эпостор</h2>
+      <ul class="list-group list-group-flush shadow-sm rounded-3 overflow-hidden">
+        {% for o in epostor %}
+        <li class="list-group-item"><a href="{{ o.get_absolute_url }}">{{ o.title }}</a></li>
+        {% empty %}<li class="list-group-item text-muted">Табылган жок</li>{% endfor %}
+      </ul>
+    </div>
+    <div class="col-lg-6">
+      <h2 class="h5 text-primary">Китептер</h2>
+      <ul class="list-group list-group-flush shadow-sm rounded-3 overflow-hidden">
+        {% for o in kitepter %}
+        <li class="list-group-item"><a href="{{ o.get_absolute_url }}">{{ o.title }}</a></li>
+        {% empty %}<li class="list-group-item text-muted">Табылган жок</li>{% endfor %}
+      </ul>
+    </div>
+    <div class="col-lg-6">
+      <h2 class="h5 text-primary">Маданият</h2>
+      <ul class="list-group list-group-flush shadow-sm rounded-3 overflow-hidden">
+        {% for o in madaniyat %}
+        <li class="list-group-item"><a href="{{ o.get_absolute_url }}">{{ o.title }}</a></li>
+        {% empty %}<li class="list-group-item text-muted">Табылган жок</li>{% endfor %}
+      </ul>
+    </div>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

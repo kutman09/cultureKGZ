@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% load crispy_forms_tags %}
+
+{% block title %}Китептер — KGZ Madaniaty{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  <h1 class="font-display h2 mb-4">Китептер</h1>
+  <form method="get" class="row g-3 align-items-end mb-4">
+    <div class="col-12">{{ filterset.form|crispy }}</div>
+    <div class="col-auto">
+      <button type="submit" class="btn btn-primary">Чыпкалоо</button>
+      <a href="{% url 'kitepter:list' %}" class="btn btn-outline-secondary">Тазалоо</a>
+    </div>
+  </form>
+  <div class="row g-4">
+    {% for kitep in kitepter %}
+    <div class="col-12 col-sm-6 col-lg-4">
+      {% include 'components/card.html' with url=kitep.get_absolute_url image_url=kitep.get_cover_url title=kitep.title subtitle=kitep.short_description|truncatewords:22 meta=kitep.display_author img_class='kitep-card-img' %}
+    </div>
+    {% empty %}
+    <p class="text-muted">Китеп табылган жок.</p>
+    {% endfor %}
+  </div>
+  {% include 'components/pagination.html' %}
+</div>
+{% endblock %}

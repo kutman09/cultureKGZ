@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block title %}{{ object.title }} — KGZ Madaniaty{% endblock %}
+
+{% block meta_description %}
+<meta name="description" content="{{ object.short_description|truncatechars:160 }}">
+<meta name="keywords" content="{{ object.title }}, {{ category.name }}, KGZ Madaniaty">
+{% endblock %}
+
+{% block og_tags %}
+<meta property="og:title" content="{{ object.title }} — KGZ Madaniaty">
+<meta property="og:description" content="{{ object.short_description|truncatechars:160 }}">
+<meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}{{ object.get_photo_url }}">
+<meta property="og:url" content="{{ request.build_absolute_uri }}">
+<link rel="canonical" href="{{ request.build_absolute_uri }}">
+{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  <nav aria-label="breadcrumb" class="mb-3">
+    <ol class="breadcrumb">
+      <li class="breadcrumb-item"><a href="{% url 'madaniyat:categories' %}">Маданият</a></li>
+      <li class="breadcrumb-item"><a href="{% url 'madaniyat:item_list' category.slug %}">{{ category.name }}</a></li>
+      <li class="breadcrumb-item active" aria-current="page">{{ object.title }}</li>
+    </ol>
+  </nav>
+  <div class="row g-5">
+    <div class="col-lg-5">
+      <img src="{{ object.get_photo_url }}" alt="{{ object.title }}" class="madaniyat-card-img rounded-4 shadow-card w-100">
+    </div>
+    <div class="col-lg-7">
+      <h1 class="font-display">{{ object.title }}</h1>
+      <p class="text-muted">{{ category.name }}</p>
+      <p class="lead">{{ object.short_description }}</p>
+      <div class="ck-content">{{ object.full_description|safe }}</div>
+    </div>
+  </div>
+</div>
+{% endblock %}

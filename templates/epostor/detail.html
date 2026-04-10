@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block title %}{{ object.title }} — KGZ Madaniaty{% endblock %}
+
+{% block meta_description %}
+<meta name="description" content="{{ object.short_description|truncatechars:160 }}">
+<meta name="keywords" content="{{ object.title }}, кыргыз эпосу, KGZ Madaniaty">
+{% endblock %}
+
+{% block og_tags %}
+<meta property="og:title" content="{{ object.title }} — KGZ Madaniaty">
+<meta property="og:description" content="{{ object.short_description|truncatechars:160 }}">
+<meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}{{ object.get_photo_url }}">
+<meta property="og:url" content="{{ request.build_absolute_uri }}">
+<link rel="canonical" href="{{ request.build_absolute_uri }}">
+{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  <div class="row g-5">
+    <div class="col-lg-5">
+      <img src="{{ object.get_photo_url }}" alt="{{ object.title }}" class="epos-card-img rounded-4 shadow-card w-100">
+      <p class="text-muted mt-2">{{ object.year_approx }}</p>
+    </div>
+    <div class="col-lg-7">
+      <h1 class="font-display">{{ object.title }}</h1>
+      <p class="lead">{{ object.short_description }}</p>
+      <div class="ck-content">{{ object.full_description|safe }}</div>
+      {% if object.heroes.exists %}
+      <h2 class="h5 mt-4">Каармандар</h2>
+      <ul class="list-group list-group-flush">
+        {% for h in object.heroes.all %}
+        <li class="list-group-item">{{ h.name }}</li>
+        {% endfor %}
+      </ul>
+      {% endif %}
+      {% if object.related_heroes.exists %}
+      <h2 class="h5 mt-4">Байланышкан каармандар</h2>
+      <ul class="list-group list-group-flush">
+        {% for h in object.related_heroes.all %}
+        <li class="list-group-item">{{ h.name }}</li>
+        {% endfor %}
+      </ul>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

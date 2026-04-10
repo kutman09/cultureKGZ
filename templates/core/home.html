@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Башкы бет — KGZ Madaniaty{% endblock %}
+
+{% block content %}
+<section class="hero-banner">
+  <div class="container py-5">
+    <div class="row align-items-center">
+      <div class="col-lg-8">
+        <h1 class="display-3 fw-bold font-display mb-3">KGZ Madaniaty</h1>
+        <p class="lead mb-4">Кыргызстандын маданияты, тарыхы жана адабиятына саякат. Акындар, эпостор, китептер жана улуттук салттар бир эле жерде.</p>
+        <div class="d-flex flex-wrap gap-2">
+          <a href="{% url 'akyndar:list' %}" class="btn btn-light btn-lg text-primary">Акындар</a>
+          <a href="{% url 'epostor:list' %}" class="btn btn-outline-light btn-lg">Эпостор</a>
+          <a href="{% url 'madaniyat:categories' %}" class="btn btn-outline-light btn-lg">Маданият</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="container py-5">
+  <div class="section-ornament">
+    <h2 class="font-display d-inline-block">Популярдуу акындар</h2>
+  </div>
+  <div class="row g-4">
+    {% for akyn in featured_akyndar %}
+    <div class="col-12 col-sm-6 col-lg-3">
+      {% include 'components/card.html' with url=akyn.get_absolute_url image_url=akyn.get_photo_url title=akyn.name subtitle=akyn.short_bio|truncatewords:18 meta=akyn.life_span img_class='akyn-card-img' %}
+    </div>
+    {% empty %}
+    <p class="text-muted">Акындар жүктөлүүдө...</p>
+    {% endfor %}
+  </div>
+</div>
+
+<div class="container py-5">
+  <div class="section-ornament">
+    <h2 class="font-display d-inline-block">Белгилүү эпостор</h2>
+  </div>
+  <div class="row g-4">
+    {% for epos in featured_epos %}
+    <div class="col-12 col-md-6 col-lg-4">
+      {% include 'components/card.html' with url=epos.get_absolute_url image_url=epos.get_photo_url title=epos.title subtitle=epos.short_description|truncatewords:22 meta=epos.year_approx img_class='epos-card-img' %}
+    </div>
+    {% endfor %}
+  </div>
+</div>
+
+<div class="container py-5">
+  <div class="section-ornament">
+    <h2 class="font-display d-inline-block">Жумасынын китептери</h2>
+  </div>
+  <div class="row g-4">
+    {% for kitep in featured_kitep %}
+    <div class="col-12 col-sm-6 col-lg-3">
+      {% include 'components/card.html' with url=kitep.get_absolute_url image_url=kitep.get_cover_url title=kitep.title subtitle=kitep.short_description|truncatewords:16 meta=kitep.display_author img_class='kitep-card-img' %}
+    </div>
+    {% empty %}
+    <p class="text-muted">Китептер кошулат...</p>
+    {% endfor %}
+  </div>
+</div>
+
+<div class="container py-5">
+  <div class="section-ornament">
+    <h2 class="font-display d-inline-block">КРнын маданияты</h2>
+  </div>
+  <div class="row g-4 text-center">
+    {% for cat in madaniyat_categories %}
+    <div class="col-6 col-md-4 col-lg-2">
+      <a href="{% url 'madaniyat:item_list' cat.slug %}" class="text-decoration-none text-dark d-block p-3 rounded-4 bg-white shadow-card card-hover h-100">
+        <img src="{{ cat.get_icon_url }}" alt="" class="rounded-circle mb-2" width="72" height="72" style="object-fit:cover;">
+        <div class="small fw-semibold">{{ cat.name }}</div>
+      </a>
+    </div>
+    {% empty %}
+    <p class="text-muted">Категориялар жүктөлүүдө...</p>
+    {% endfor %}
+  </div>
+</div>
+
+{% if random_madaniyat %}
+<div class="container py-5">
+  <div class="p-4 p-lg-5 rounded-4 bg-white shadow-card border border-2" style="border-color: var(--border) !important;">
+    <div class="row align-items-center g-4">
+      <div class="col-md-4">
+        <img src="{{ random_madaniyat.get_photo_url }}" alt="" class="madaniyat-card-img rounded-4 w-100">
+      </div>
+      <div class="col-md-8">
+        <h2 class="font-display h3 mb-3">Кызыктуу факт</h2>
+        <h3 class="h5 text-primary">{{ random_madaniyat.title }}</h3>
+        <p class="text-muted">{{ random_madaniyat.short_description|truncatewords:40 }}</p>
+        <a href="{{ random_madaniyat.get_absolute_url }}" class="btn btn-primary">Дагы окуу</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endif %}
+{% endblock %}

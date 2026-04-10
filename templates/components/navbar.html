@@ -1,0 +1,44 @@
+{% load static %}
+<nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom border-primary border-3 sticky-top shadow-sm">
+  <div class="container">
+    <a class="navbar-brand fw-bold brand-logo text-primary" href="{% url 'core:home' %}">KGZ Madaniaty</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Меню">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="mainNav">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item"><a class="nav-link" href="{% url 'akyndar:list' %}">Акындар</a></li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'epostor:list' %}">Эпостор</a></li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'kitepter:list' %}">Китептер</a></li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'madaniyat:categories' %}">КРнын маданияты</a></li>
+      </ul>
+      <form class="d-flex me-lg-3 mb-3 mb-lg-0" role="search" action="{% url 'core:search' %}" method="get">
+        <input class="form-control form-control-sm me-2" type="search" name="q" placeholder="Издөө..." aria-label="Издөө">
+        <button class="btn btn-outline-primary btn-sm" type="submit"><i class="bi bi-search"></i></button>
+      </form>
+      <ul class="navbar-nav">
+        {% if user.is_authenticated %}
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle d-flex align-items-center gap-2" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            <i class="bi bi-person-circle fs-4"></i>
+            <span>{{ user.username }}</span>
+          </a>
+          <ul class="dropdown-menu dropdown-menu-end">
+            <li>
+              <form method="post" action="{% url 'account_logout' %}" class="px-3 py-1">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-link p-0">Чыгуу</button>
+              </form>
+            </li>
+          </ul>
+        </li>
+        {% else %}
+        <li class="nav-item"><a class="nav-link" href="{% url 'account_login' %}">Кирүү</a></li>
+        <li class="nav-item d-flex align-items-lg-center ms-lg-2">
+          <a class="btn btn-primary btn-sm rounded-pill px-3" href="{% url 'account_signup' %}">Катталуу</a>
+        </li>
+        {% endif %}
+      </ul>
+    </div>
+  </div>
+</nav>
